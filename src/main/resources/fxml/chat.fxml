@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.chat.controller.ChatController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="header">
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+         <children>
+            <Label text="Username:" />
+            <TextField fx:id="usernameField" prefWidth="150.0" />
+            <Button fx:id="connectBtn" onAction="#connectToServer" styleClass="btn-primary" text="Connect" />
+            <Button fx:id="disconnectBtn" onAction="#disconnect" styleClass="btn-danger" text="Disconnect" />
+            <Label fx:id="statusLabel" styleClass="status" text="Disconnected" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <HBox spacing="10.0">
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+         <children>
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="section-title" text="Chat Messages" />
+                  <TextArea fx:id="chatArea" prefHeight="400.0" styleClass="chat-area" VBox.vgrow="ALWAYS" />
+                  <HBox spacing="10.0">
+                     <children>
+                        <TextField fx:id="messageField" promptText="Type your message..." HBox.hgrow="ALWAYS" />
+                        <Button fx:id="sendBtn" onAction="#sendMessage" styleClass="btn-primary" text="Send" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox prefWidth="200.0" spacing="10.0">
+               <children>
+                  <Label styleClass="section-title" text="Online Users" />
+                  <ListView fx:id="usersList" prefHeight="200.0" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </center>
+</BorderPane>
